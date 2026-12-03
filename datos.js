@@ -5,7 +5,7 @@ const BODA = {
   // URL de tu Apps Script (ver instrucciones). Mientras diga PEGA_AQUI, las confirmaciones no se guardan.
   api: "https://script.google.com/macros/s/AKfycbz7-lJQKe_phgmt43haxxX7si4qhZYuTDNPw3F0xIMu6TzUY77tXct_AhD_wQ8lkNA5/exec",
   ceremonia: { hora: "1:00 p. m.", lugar: "Parroquia El Convento", mapa: "https://maps.app.goo.gl/ruMhuEgQHidUgySV9" },
-  recepcion: { hora: "4:00 p. m.", lugar: "Hortencias no. 9, en El Márquez", mapa: "https://maps.app.goo.gl/JX45nnmXtrpC9cFM6" },
+  recepcion: { hora: "3:00 p. m.", lugar: "Hortencias no. 9, en El Márquez", mapa: "https://maps.app.goo.gl/JX45nnmXtrpC9cFM6" },
   padrinos: ["Raúl Antonio Zaragoza Gutiérrez", "Alma Patricia Zaragoza Gutiérrez"]
 };
 
