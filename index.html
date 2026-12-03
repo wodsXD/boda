@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Nuestra boda · Raúl y Ma. Guadalupe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,18 +79,13 @@ footer{padding:0 24px 40px;text-align:center;color:#6b7690;font-size:14px}
     <section class="reveal">
       <p class="script fecha" id="fecha"></p>
       <svg class="rama" aria-hidden="true"><use href="#rama"/></svg>
-      <p class="sc novios">Raúl Zaragoza García</p>
+      <p class="sc novios">Raúl</p>
       <p class="script y">y</p>
-      <p class="sc novios" style="margin-top:0">Ma. Guadalupe Gutiérrez Gutiérrez</p>
+      <p class="sc novios" style="margin-top:0">Ma. Guadalupe</p>
     </section>
 
     <section style="padding-top:0">
       <div class="arch"><p>“Entre tantos caminos en el mundo, el mejor fue encontrarnos”</p></div>
-    </section>
-
-    <section class="padrinos">
-      <h2 class="script" style="font-size:34px;color:var(--brown)">Nuestros padrinos</h2>
-      <p id="padrinos"></p>
     </section>
 
     <section>
@@ -144,7 +140,6 @@ if (g) $("inv").textContent = g.nombre;
 
 $("fecha").textContent = BODA.fecha;
 $("limite").textContent = BODA.limite;
-$("padrinos").innerHTML = BODA.padrinos.join("<br>");
 $("cHora").textContent = BODA.ceremonia.hora; $("cLugar").textContent = BODA.ceremonia.lugar; $("cMapa").href = BODA.ceremonia.mapa;
 $("rHora").textContent = BODA.recepcion.hora; $("rLugar").textContent = BODA.recepcion.lugar; $("rMapa").href = BODA.recepcion.mapa;
 
