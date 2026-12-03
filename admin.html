@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de confirmaciones</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f7f2e6;color:#1d2a44}
+main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:24px;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid #d9d4c3;border-radius:6px;padding:12px}
+.stat b{display:block;font-size:28px;color:#172b52}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,select{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid #172b52;background:#172b52;color:#fff;cursor:pointer}
+button.s,select{background:#fff;color:#172b52}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d9d4c3}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #eee;vertical-align:top}
+th{background:#eceae0;font-size:14px}
+.tag{padding:2px 9px;border-radius:99px;font-size:13px;white-space:nowrap}
+.si{background:#d9f0dd;color:#1d5a2c}.no{background:#f6d9d9;color:#7a1f1f}.pen{background:#eee;color:#555}
+.msg{color:#5c6b61;font-size:14px}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+  <h1>Confirmaciones de la boda</h1>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <select id="filtro" aria-label="Filtrar">
+      <option value="">Todos</option><option value="si">Confirmaron</option><option value="no">No asisten</option><option value="pen">Pendientes</option>
+    </select>
+    <button id="recargar">Actualizar</button>
+    <button class="s" id="salir">Cerrar sesión</button>
+  </div>
+  <div class="wrap"><table>
+    <thead><tr><th>Invitado</th><th>Lugares</th><th>Estado</th><th>Asisten</th><th>Mensaje</th><th>Link</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table></div>
+</main>
+<script src="datos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const base = location.href.split("?")[0].replace(/[^/]*$/, "index.html");
+let resp = {};
+
+async function cargar() {
+  let key = sessionStorage.getItem("k") || prompt("Clave de administrador:");
+  if (!key) return;
+  try {
+    const r = await fetch(BODA.api + "?key=" + encodeURIComponent(key));
+    const d = await r.json();
+    if (d.error) { sessionStorage.removeItem("k"); alert("Clave incorrecta."); return; }
+    sessionStorage.setItem("k", key);
+    resp = {};
+    d.forEach(x => resp[x.id] = x); // la última respuesta de cada invitado es la que cuenta
+    pintar();
+  } catch (e) { alert("No se pudo conectar con el Apps Script. Revisa la URL en datos.js."); }
+}
+
+function estado(g) { const r = resp[g.id]; return r ? (r.asiste === "si" ? "si" : "no") : "pen"; }
+
+function pintar() {
+  const t = {si: 0, no: 0, pen: 0}, personas = {total: 0}, lugares = GUESTS.reduce((a, g) => a + g.pases, 0);
+  GUESTS.forEach(g => { const e = estado(g); t[e]++; if (e === "si") personas.total += +resp[g.id].personas; });
+  $("stats").innerHTML = [
+    [personas.total, "personas confirmadas"], [t.si, "invitaciones confirmadas"],
+    [t.no, "no asisten"], [t.pen, "sin respuesta"], [lugares, "lugares invitados"]
+  ].map(([n, l]) => `<div class="stat"><b>${n}</b>${l}</div>`).join("");
+
+  const f = $("filtro").value, tr = $("filas");
+  tr.innerHTML = "";
+  GUESTS.filter(g => !f || estado(g) === f).forEach(g => {
+    const e = estado(g), r = resp[g.id], link = base + "?i=" + g.id;
+    const row = document.createElement("tr");
+    row.innerHTML = `<td></td><td>${g.pases}</td><td><span class="tag ${e}">${{si: "Confirmó", no: "No asiste", pen: "Pendiente"}[e]}</span></td><td>${e === "si" ? r.personas : ""}</td><td class="msg"></td><td><button class="s">Copiar</button></td>`;
+    row.children[0].textContent = g.nombre;
+    row.children[4].textContent = r ? r.mensaje : "";
+    row.querySelector("button").onclick = ev => { navigator.clipboard.writeText(link); ev.target.textContent = "Copiado"; setTimeout(() => ev.target.textContent = "Copiar", 1200); };
+    tr.appendChild(row);
+  });
+}
+
+$("filtro").onchange = pintar;
+$("recargar").onclick = cargar;
+$("salir").onclick = () => { sessionStorage.removeItem("k"); location.reload(); };
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestra boda · Raúl y Ma. Guadalupe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@400;500&family=Dancing+Script:wght@500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f2e6;--navy:#172b52;--dusty:#4d6088;--brown:#9a6a4f;--ink:#1d2a44;--paper:#ecebe5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:17px/1.6 Jost,system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,#c9c6bd,#2a4270 55%,#172b52) fixed}
+.page{max-width:500px;margin:0 auto;background:var(--cream);min-height:100vh;overflow:hidden}
+.script{font-family:"Dancing Script",cursive;font-weight:500;color:var(--brown)}
+.sc{font-family:"Cormorant SC",Georgia,serif;font-weight:500;letter-spacing:.04em}
+section{padding:48px 24px;text-align:center}
+.rama{width:130px;height:65px;color:var(--brown);display:block;margin:0 auto}
+/* sobre */
+.portada h1{font-size:46px;margin:0 0 28px;line-height:1.1}
+.env{position:relative;width:min(88%,380px);aspect-ratio:1.4;margin:0 auto;background:#10213f;filter:drop-shadow(0 12px 18px rgba(23,43,82,.35))}
+.front,.flap{position:absolute;inset:0}
+.front{background:var(--navy);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.flap{height:55%;bottom:auto;background:#223a69;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;backface-visibility:visible}
+.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:55%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#e6c98a,#b98d46);color:#5b3f12;font:500 22px "Cormorant SC",serif;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:opacity .4s,transform .4s}
+.seal:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.open .seal{opacity:0;transform:scale(.6);pointer-events:none}
+.para{margin:30px 0 0}.para small{display:block;color:#6b7690}
+.para b{display:block;font:500 28px/1.2 "Cormorant SC",serif;color:var(--navy)}
+.hint{margin-top:10px;color:#6b7690;font-size:15px}
+/* contenido */
+.reveal{animation:in 1s ease both}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fecha{font-size:34px;margin:0}
+.novios{font-size:30px;line-height:1.25;color:var(--navy);margin:18px 0 4px}
+.y{font-size:26px;margin:0}
+.arch{background:var(--navy);color:var(--cream);border-radius:999px 999px 0 0;max-width:320px;margin:0 auto;padding:96px 34px 44px;font-style:italic}
+.padrinos{margin-top:8px}.padrinos h2,.card h2,.blob h2{margin:0;font-size:26px;color:var(--navy)}
+.padrinos p{margin:4px 0}
+.card{background:var(--paper);max-width:300px;margin:0 auto;padding:30px 24px;transform:rotate(-1.2deg);box-shadow:0 2px 0 #d9d7ce,0 8px 16px rgba(23,43,82,.12);border-radius:2px}
+.card p,.blob p{margin:6px 0}
+.blob{background:var(--dusty);color:#fff;border-radius:50%;width:min(320px,86vw);aspect-ratio:1;margin:36px auto 0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px}
+.blob h2{color:#fff}
+.btn{display:inline-block;margin-top:14px;padding:10px 22px;border:1.5px solid var(--navy);border-radius:99px;color:var(--navy);background:transparent;text-decoration:none;font:500 14px Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.blob .btn{background:#fff;border-color:#fff}
+.rsvp{background:var(--navy);color:var(--cream);border-radius:999px 999px 0 0;max-width:340px;margin:0 auto;padding:90px 30px 44px}
+.rsvp h2{margin:0 0 14px;font-size:28px;color:var(--cream)}
+.rsvp p{margin:0 0 12px;font-size:16px}
+.rsvp label{display:block;text-align:left;font-size:15px;margin:14px 0 4px}
+.rsvp select,.rsvp textarea{width:100%;font:inherit;padding:9px 10px;border-radius:4px;border:0;background:var(--cream);color:var(--ink)}
+.rsvp .btn{background:var(--cream);border-color:var(--cream);color:var(--navy);width:100%;margin-top:12px}
+.rsvp .btn.no{background:transparent;color:var(--cream)}
+.rsvp .btn:disabled{opacity:.6;cursor:wait}
+.err{color:#ffb4b4;margin-top:10px;min-height:1em}
+.rsvp .rama{color:#aab6d1;margin-top:26px}
+footer{padding:0 24px 40px;text-align:center;color:#6b7690;font-size:14px}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none}.flap,.seal{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rama" viewBox="0 0 120 60"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 50C40 48 80 36 116 8"/><path d="M30 47c-4-12 0-18 8-22 2 10-1 17-8 22zM52 42c-2-12 4-18 12-20 0 10-4 16-12 20zM74 34c0-11 6-16 14-16-1 10-6 14-14 16zM42 46c8 2 15-1 20-8-9-3-16 0-20 8zM64 38c8 1 14-3 17-9-9-2-15 1-17 9z"/></g></symbol></svg>
+
+<main class="page">
+  <section class="portada">
+    <h1 class="script">Nuestra boda</h1>
+    <div class="env" id="env">
+      <div class="front"></div>
+      <div class="flap"></div>
+      <button class="seal" id="seal" aria-label="Abrir invitación">R&amp;G</button>
+    </div>
+    <div class="para"><small>Invitación para</small><b id="inv">Querido invitado</b></div>
+    <p class="hint" id="hint">Toca el sello para abrir</p>
+  </section>
+
+  <div id="contenido" hidden>
+    <section class="reveal">
+      <p class="script fecha" id="fecha"></p>
+      <svg class="rama" aria-hidden="true"><use href="#rama"/></svg>
+      <p class="sc novios">Raúl Zaragoza García</p>
+      <p class="script y">y</p>
+      <p class="sc novios" style="margin-top:0">Ma. Guadalupe Gutiérrez Gutiérrez</p>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="arch"><p>“Entre tantos caminos en el mundo, el mejor fue encontrarnos”</p></div>
+    </section>
+
+    <section class="padrinos">
+      <h2 class="script" style="font-size:34px;color:var(--brown)">Nuestros padrinos</h2>
+      <p id="padrinos"></p>
+    </section>
+
+    <section>
+      <div class="card">
+        <h2 class="sc">Ceremonia</h2>
+        <p class="sc" id="cHora"></p>
+        <p id="cLugar"></p>
+        <a class="btn" id="cMapa" target="_blank" rel="noopener">Ver ubicación</a>
+      </div>
+      <div class="blob">
+        <h2 class="sc">Recepción</h2>
+        <p class="sc" id="rHora"></p>
+        <p id="rLugar"></p>
+        <a class="btn" id="rMapa" target="_blank" rel="noopener">Ver ubicación</a>
+      </div>
+    </section>
+
+    <section id="confirmar">
+      <div class="rsvp">
+        <h2 class="sc">Confirma tu asistencia</h2>
+        <p>Para nosotros es muy importante contar contigo. Te pedimos confirmar antes del <b id="limite"></b>.</p>
+
+        <form id="form" hidden>
+          <div id="cuantosWrap" hidden>
+            <label for="cuantos">¿Cuántas personas asistirán?</label>
+            <select id="cuantos"></select>
+          </div>
+          <label for="mensaje">Mensaje para los novios (opcional)</label>
+          <textarea id="mensaje" rows="2"></textarea>
+          <button type="button" class="btn" data-r="si">Sí, ahí estaremos</button>
+          <button type="button" class="btn no" data-r="no">No podremos asistir</button>
+          <p class="err" id="err" role="alert"></p>
+        </form>
+
+        <div id="gracias" hidden>
+          <p id="graciasTxt"></p>
+          <button type="button" class="btn no" id="cambiar">Cambiar mi respuesta</button>
+        </div>
+        <p id="invalido" hidden>Este link no es válido. Pídele a los novios tu link personal.</p>
+        <svg class="rama" aria-hidden="true"><use href="#rama"/></svg>
+      </div>
+    </section>
+    <footer>Raúl y Ma. Guadalupe · 12 de diciembre de 2026</footer>
+  </div>
+</main>
+
+<script src="datos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const g = GUESTS.find(x => x.id === new URLSearchParams(location.search).get("i"));
+if (g) $("inv").textContent = g.nombre;
+
+$("fecha").textContent = BODA.fecha;
+$("limite").textContent = BODA.limite;
+$("padrinos").innerHTML = BODA.padrinos.join("<br>");
+$("cHora").textContent = BODA.ceremonia.hora; $("cLugar").textContent = BODA.ceremonia.lugar; $("cMapa").href = BODA.ceremonia.mapa;
+$("rHora").textContent = BODA.recepcion.hora; $("rLugar").textContent = BODA.recepcion.lugar; $("rMapa").href = BODA.recepcion.mapa;
+
+function abrir() {
+  $("env").classList.add("open");
+  $("hint").hidden = true;
+  setTimeout(() => {
+    $("contenido").hidden = false;
+    $("contenido").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+  }, 800);
+}
+$("seal").addEventListener("click", abrir);
+
+function mostrarGracias(r) {
+  $("form").hidden = true; $("gracias").hidden = false;
+  $("graciasTxt").textContent = r === "si" ? "¡Gracias! Registramos tu asistencia. Nos vemos el 12 de diciembre." : "Gracias por avisarnos. Lamentamos que no puedas acompañarnos.";
+}
+
+if (!g) {
+  $("invalido").hidden = false;
+} else {
+  if (g.pases > 1) {
+    $("cuantosWrap").hidden = false;
+    $("cuantos").innerHTML = Array.from({length: g.pases}, (_, i) => {
+      const n = g.pases - i;
+      return `<option value="${n}">${n} ${n === 1 ? "persona" : "personas"}</option>`;
+    }).join("");
+  }
+  const previa = localStorage.getItem("r-" + g.id);
+  previa ? mostrarGracias(previa) : $("form").hidden = false;
+
+  document.querySelectorAll("button[data-r]").forEach(b => b.addEventListener("click", async () => {
+    const asiste = b.dataset.r;
+    $("err").textContent = "";
+    if (!BODA.api.startsWith("https://script.google.com/")) { $("err").textContent = "La invitación aún no está conectada. Avísale a los novios."; return; }
+    const personas = asiste === "si" ? (g.pases > 1 ? +$("cuantos").value : 1) : 0;
+    const body = JSON.stringify({id: g.id, nombre: g.nombre, asiste, personas, mensaje: $("mensaje").value.trim()});
+    document.querySelectorAll("button[data-r]").forEach(x => x.disabled = true);
+    try {
+      await fetch(BODA.api, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain"}, body});
+      try { localStorage.setItem("r-" + g.id, asiste); } catch (e) {}
+      mostrarGracias(asiste);
+    } catch (e) {
+      $("err").textContent = "No se pudo enviar. Revisa tu internet e intenta de nuevo.";
+    }
+    document.querySelectorAll("button[data-r]").forEach(x => x.disabled = false);
+  }));
+  $("cambiar").addEventListener("click", () => { $("gracias").hidden = true; $("form").hidden = false; });
+}
+</script>
+</body>
+</html>
