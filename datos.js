@@ -1,7 +1,7 @@
 /* ====== EDITA AQUÍ ====== */
 const BODA = {
   fecha: "12 · Dic · 2026",
-  limite: "8 de diciembre",
+  limite: "6 de diciembre",
   // URL de tu Apps Script (ver instrucciones). Mientras diga PEGA_AQUI, las confirmaciones no se guardan.
   api: "https://script.google.com/macros/s/AKfycbz7-lJQKe_phgmt43haxxX7si4qhZYuTDNPw3F0xIMu6TzUY77tXct_AhD_wQ8lkNA5/exec",
   ceremonia: { hora: "1:00 p. m.", lugar: "Parroquia El Convento", mapa: "https://maps.app.goo.gl/ruMhuEgQHidUgySV9" },
