@@ -49,6 +49,10 @@ Luz Ma.|2
 Carlos y Mago|2
 Madrina Remedios|2
 Silvia|4
+Daniel Zaragoza|2
+Renata Zaragoza|2
+Nancy|4
+Roxy Zaragoza|3
 Nena|2
 Panchito - Jimena|2
 Comadre Maru|3
