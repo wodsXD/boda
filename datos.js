@@ -55,6 +55,8 @@ Nancy|4
 Roxy Zaragoza|3
 Nena|2
 Panchito - Jimena|2
+Rodolfo Zaragoza|2 
+Juanito Zaragoza|5
 Comadre Maru|3
 Lopita Zaragoza|2
 Adriana Zaragoza Lte.|4
